@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "site": {"name": "AgentReady Checker", "description": "Paste a site. Get an honest agent-ready verdict and the exact fix."},
+  "networks": [{"name": "agentready_checker", "front_man": "agentready_assistant", "hocon": "agentready_checker.network.json", "description": "Checks whether a site is ready for the Open Agentic Web and explains the exact fix."}],
+  "llm": {"router": "visitor-provided", "byok": true, "note": "The sample assistant on this site runs deterministically in the browser with no key. A caller runtime may supply its own router and model; keys stay with the caller and are never sent to this site."},
+  "peer_policy": {"consent_required": true, "private_context": "deny-by-default", "privacy": "No user data is collected. Private context (sly_data) is not requested or shared across sites."}
+}
