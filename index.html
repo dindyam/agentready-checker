@@ -18,3 +18,4 @@ async function run(raw){let base;try{base=new URL(raw)}catch{alert('Enter a vali
 $('f').onsubmit=e=>{e.preventDefault();run($('url').value)};$('sample').onclick=()=>{$('url').value=location.href;run(location.href)};
 $('askf').onsubmit=e=>{e.preventDefault();const bad=last.filter(r=>r.s!=='pass');$('answer').textContent=!last.length?'Run a check first — then I will rank the fixes from your actual report.':bad.length?('Fix first: '+bad[0].t+'. '+fixes[bad[0].k]+' Then re-run the checker; '+bad.length+' check(s) still need attention.'):'All eight checks pass. Next: ask a peer site to load your network by name and confirm the front agent answers.'};
 </script></body></html>
+<script src="runtime.js"></script>
