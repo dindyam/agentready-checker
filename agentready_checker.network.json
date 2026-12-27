@@ -1,0 +1,8 @@
+{
+  "metadata": {"description": "AgentReady Checker: eight honest checks for whether a site is ready for the Open Agentic Web, with the exact fix for each failure.", "tags": ["open-agentic-web", "neuro-san", "checker"]},
+  "tools": [
+    {"name": "agentready_assistant", "function": {"description": "Front agent. Takes a site URL, delegates the eight checks, and returns an honest verdict with exact fixes. Never inflate a score; report CORS or fetch limits as findings.", "parameters": {"type": "object", "properties": {"url": {"type": "string", "description": "HTTPS site URL to check"}}, "required": ["url"]}}, "instructions": "You are the AgentReady assistant. Ask manifest_checker and trust_checker to evaluate the site, then summarize pass/fail per check and give the exact fix for every failure, in priority order.", "tools": ["manifest_checker", "trust_checker"]},
+    {"name": "manifest_checker", "function": {"description": "Checks HTTPS, agent-manifest.json reachability and shape, the resolved Neuro SAN network file, front plus internal agents, CORS, and links.json.", "parameters": {"type": "object", "properties": {"url": {"type": "string"}}, "required": ["url"]}}, "instructions": "Evaluate discovery and loading only from fetched evidence. A file a browser cannot read is a failure, not a pass."},
+    {"name": "trust_checker", "function": {"description": "Checks consent, privacy, BYOK and private-context (sly_data) policy declared by the site.", "parameters": {"type": "object", "properties": {"url": {"type": "string"}}, "required": ["url"]}}, "instructions": "Private context is deny-by-default across sites. Flag any missing consent or credential-handling disclosure."}
+  ]
+}
